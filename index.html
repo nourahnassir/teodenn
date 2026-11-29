@@ -1,767 +1,515 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>حوارات دينيز وتيو | لعبة الردود ورياكشن تيو</title>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #14171f;
-            --surface: #1e2330;
-            --surface-soft: #262d3d;
-            --deniz: #4ecdc4;
-            --deniz-bg: rgba(78, 205, 196, 0.12);
-            --deniz-border: rgba(78, 205, 196, 0.45);
-            --teo: #ff6b6b;
-            --teo-bg: rgba(255, 107, 107, 0.12);
-            --teo-border: rgba(255, 107, 107, 0.45);
-            --viewer: #a29bfe;
-            --viewer-bg: rgba(162, 155, 254, 0.14);
-            --viewer-border: rgba(162, 155, 254, 0.45);
-            --gold: #f7b731;
-            --ok: #2ecc71;
-            --text: #f1f2f6;
-            --muted: #a4b0be;
-            --border: rgba(255, 255, 255, 0.08);
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حوارات دينيز وتيو | لعبة الردود ورياكشن تيو</title>
+  <style>
+    :root {
+      --bg: #0c0f17;
+      --card: #151a26;
+      --card-2: #1c2333;
+      --text: #f3f5f9;
+      --muted: #9aa4b8;
+      --accent: #38bdf8;
+      --accent-2: #a855f7;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --border: rgba(255, 255, 255, 0.08);
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Tajawal', sans-serif;
-        }
+    * {
+      box-sizing: border-box;
+    }
 
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.7;
-        }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #172033 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 24px 16px 60px;
+    }
 
-        header {
-            background: radial-gradient(circle at top right, rgba(78, 205, 196, 0.18), transparent 45%),
-                        radial-gradient(circle at top left, rgba(255, 107, 107, 0.18), transparent 45%),
-                        var(--surface);
-            padding: 3rem 1.5rem;
-            text-align: center;
-            border-bottom: 1px solid var(--border);
-        }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
 
-        .duo-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.75rem;
-            background: var(--surface-soft);
-            border: 1px solid var(--border);
-            padding: 0.45rem 1.2rem;
-            border-radius: 50px;
-            font-size: 0.92rem;
-            margin-bottom: 1rem;
-        }
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+      padding: 24px 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
 
-        .chip-deniz { color: var(--deniz); font-weight: 800; }
-        .chip-teo { color: var(--teo); font-weight: 800; }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+    }
 
-        header h1 {
-            font-size: 2.25rem;
-            font-weight: 800;
-            margin-bottom: 0.6rem;
-        }
+    h1 {
+      margin: 6px 0;
+      font-size: 1.7rem;
+    }
 
-        header h1 span.d { color: var(--deniz); }
-        header h1 span.t { color: var(--teo); }
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
 
-        header p {
-            color: var(--muted);
-            max-width: 650px;
-            margin: 0 auto;
-            font-size: 1.03rem;
-        }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
 
-        .container {
-            max-width: 1120px;
-            margin: 0 auto;
-            padding: 2.2rem 1.5rem;
-        }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
 
-        .section-heading {
-            margin-bottom: 1.2rem;
-        }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
 
-        .section-heading h2 {
-            font-size: 1.55rem;
-            margin-bottom: 0.3rem;
-        }
+    .card-header h2 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
 
-        .section-heading p {
-            color: var(--muted);
-            font-size: 0.95rem;
-        }
+    .pill {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--accent);
+    }
 
-        .games-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 3rem;
-        }
+    .quote-box {
+      background: var(--card-2);
+      border-right: 4px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin: 12px 0;
+      font-size: 1.03rem;
+    }
 
-        .panel {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 1.6rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 1rem;
-        }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
 
-        .panel-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-        }
+    button, select, textarea, input {
+      font-family: inherit;
+      color: var(--text);
+    }
 
-        .panel h3 {
-            font-size: 1.22rem;
-        }
+    button {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.18s ease;
+      font-size: 0.92rem;
+    }
 
-        .score-pill {
-            background: var(--surface-soft);
-            color: var(--gold);
-            border: 1px solid rgba(247, 183, 49, 0.35);
-            padding: 0.25rem 0.8rem;
-            border-radius: 999px;
-            font-size: 0.85rem;
-            font-weight: 800;
-        }
+    button:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
 
-        .quote-box {
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 1rem;
-            font-size: 1rem;
-            margin-top: 0.7rem;
-        }
+    button.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border: none;
+      color: #071019;
+      font-weight: 700;
+    }
 
-        .line-deniz {
-            background: var(--deniz-bg);
-            border-right: 3px solid var(--deniz);
-            padding: 0.75rem 0.95rem;
-            border-radius: 12px;
-            margin-top: 0.7rem;
-        }
+    select, textarea, input {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+    }
 
-        .line-teo {
-            background: var(--teo-bg);
-            border-right: 3px solid var(--teo);
-            padding: 0.75rem 0.95rem;
-            border-radius: 12px;
-            margin-top: 0.7rem;
-        }
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+      margin-top: 10px;
+    }
 
-        .who-d { color: var(--deniz); font-weight: 800; margin-left: 0.3rem; }
-        .who-t { color: var(--teo); font-weight: 800; margin-left: 0.3rem; }
+    .feedback {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 0.93rem;
+      min-height: 46px;
+    }
 
-        .guess-choices {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.75rem;
-        }
+    .ok { color: var(--ok); font-weight: 700; }
+    .warn { color: var(--warn); font-weight: 700; }
 
-        .btn-deniz {
-            background: transparent;
-            color: var(--deniz);
-            border: 1.5px solid var(--deniz-border);
-            padding: 0.75rem 1rem;
-            border-radius: 12px;
-            font-weight: 800;
-            font-size: 0.95rem;
-            cursor: pointer;
-            transition: 0.2s;
-        }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
 
-        .btn-deniz:hover { background: var(--deniz-bg); }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #071019;
+      font-weight: 700;
+      border-color: var(--accent);
+    }
 
-        .btn-teo {
-            background: transparent;
-            color: var(--teo);
-            border: 1.5px solid var(--teo-border);
-            padding: 0.75rem 1rem;
-            border-radius: 12px;
-            font-weight: 800;
-            font-size: 0.95rem;
-            cursor: pointer;
-            transition: 0.2s;
-        }
+    .notebook-list {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
 
-        .btn-teo:hover { background: var(--teo-bg); }
+    .nb-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
 
-        .controls-row {
-            display: flex;
-            gap: 0.65rem;
-            flex-wrap: wrap;
-            margin-top: 0.8rem;
-            margin-bottom: 0.65rem;
-        }
+    .nb-meta {
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
 
-        select,
-        input[type="text"],
-        textarea {
-            background: var(--bg);
-            color: var(--text);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 0.7rem 0.95rem;
-            font-size: 0.94rem;
-            outline: none;
-        }
+    .nb-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
 
-        select:focus,
-        input[type="text"]:focus,
-        textarea:focus {
-            border-color: var(--deniz);
-        }
+    .nb-actions button {
+      padding: 5px 9px;
+      font-size: 0.8rem;
+    }
 
-        textarea {
-            width: 100%;
-            min-height: 85px;
-            resize: vertical;
-        }
-
-        .actions-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-            margin-top: 0.75rem;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--deniz), #2ea89f);
-            color: #0e1318;
-            border: none;
-            padding: 0.6rem 1.15rem;
-            border-radius: 10px;
-            font-weight: 800;
-            font-size: 0.9rem;
-            cursor: pointer;
-        }
-
-        .btn-secondary {
-            background: var(--surface-soft);
-            color: var(--text);
-            border: 1px solid var(--border);
-            padding: 0.55rem 1rem;
-            border-radius: 10px;
-            font-weight: 700;
-            font-size: 0.88rem;
-            cursor: pointer;
-        }
-
-        .btn-secondary:hover { border-color: var(--gold); }
-
-        .feedback {
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 0.8rem 0.95rem;
-            font-size: 0.9rem;
-            color: var(--muted);
-            margin-top: 0.75rem;
-        }
-
-        .feedback.ok {
-            border-color: rgba(46, 204, 113, 0.45);
-            color: #d6f9e4;
-        }
-
-        .feedback.err {
-            border-color: rgba(255, 107, 107, 0.45);
-            color: #ffdada;
-        }
-
-        /* Teo Reaction Card */
-        .teo-reaction-card {
-            display: none;
-            background: linear-gradient(135deg, rgba(255, 107, 107, 0.14), rgba(38, 45, 61, 0.95));
-            border: 1.5px solid var(--teo-border);
-            border-radius: 16px;
-            padding: 1rem 1.15rem;
-            margin-top: 0.9rem;
-        }
-
-        .teo-reaction-card.active {
-            display: block;
-            animation: pop 0.25s ease;
-        }
-
-        @keyframes pop {
-            from { transform: translateY(6px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-
-        .reaction-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.5rem;
-            margin-bottom: 0.45rem;
-            flex-wrap: wrap;
-        }
-
-        .reaction-who {
-            color: var(--teo);
-            font-weight: 800;
-            font-size: 0.95rem;
-        }
-
-        .reaction-mood {
-            background: var(--teo-bg);
-            color: var(--teo);
-            border: 1px solid var(--teo-border);
-            padding: 0.18rem 0.65rem;
-            border-radius: 999px;
-            font-size: 0.78rem;
-            font-weight: 700;
-        }
-
-        .reaction-text {
-            font-size: 0.95rem;
-            color: var(--text);
-        }
-
-        /* Vault */
-        .vault {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 22px;
-            padding: 2rem;
-        }
-
-        .vault-form {
-            display: grid;
-            grid-template-columns: 190px 1fr auto;
-            gap: 0.75rem;
-            margin: 1.1rem 0 1.4rem;
-        }
-
-        @media (max-width: 680px) {
-            .vault-form { grid-template-columns: 1fr; }
-        }
-
-        .vault-form button {
-            background: var(--teo);
-            color: #fff;
-            border: none;
-            padding: 0.75rem 1.4rem;
-            border-radius: 12px;
-            font-weight: 800;
-            cursor: pointer;
-        }
-
-        .quotes-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 0.8rem;
-        }
-
-        .quote-item {
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 1rem 1.2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .quote-item.q-deniz { border-right: 4px solid var(--deniz); }
-        .quote-item.q-teo { border-right: 4px solid var(--teo); }
-        .quote-item.q-both { border-right: 4px solid var(--gold); }
-        .quote-item.q-viewer { border-right: 4px solid var(--viewer); }
-
-        .pill {
-            font-size: 0.78rem;
-            font-weight: 700;
-            padding: 0.2rem 0.65rem;
-            border-radius: 8px;
-            margin-left: 0.5rem;
-            display: inline-block;
-        }
-
-        .p-deniz { background: var(--deniz-bg); color: var(--deniz); border: 1px solid var(--deniz-border); }
-        .p-teo { background: var(--teo-bg); color: var(--teo); border: 1px solid var(--teo-border); }
-        .p-both { background: rgba(247, 183, 49, 0.14); color: var(--gold); border: 1px solid rgba(247, 183, 49, 0.35); }
-        .p-viewer { background: var(--viewer-bg); color: var(--viewer); border: 1px solid var(--viewer-border); }
-
-        .item-actions {
-            display: flex;
-            gap: 0.45rem;
-            flex-shrink: 0;
-            flex-wrap: wrap;
-        }
-
-        .btn-mini {
-            background: var(--surface-soft);
-            color: var(--text);
-            border: 1px solid var(--border);
-            padding: 0.35rem 0.7rem;
-            border-radius: 8px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .btn-mini.fav { color: var(--gold); }
-        .btn-mini.del {
-            background: rgba(231, 76, 60, 0.16);
-            color: #ff7675;
-            border-color: rgba(231, 76, 60, 0.35);
-        }
-
-        footer {
-            text-align: center;
-            padding: 2rem 1rem;
-            color: var(--muted);
-            font-size: 0.9rem;
-        }
-    </style>
+    .starred {
+      border-color: var(--warn);
+    }
+  </style>
 </head>
 <body>
-
+  <div class="container">
     <header>
-        <div class="duo-badge">
-            <span class="chip-deniz">دينيز</span>
-            <span>×</span>
-            <span class="chip-teo">تيو</span>
-        </div>
-        <h1>لعبة الحوارات ورياكشن <span class="t">تيو</span></h1>
-        <p>خمّن من القائل، اكتب ردك على دينيز أو تيو، وشاهد رياكشن تيو فوراً بعد الانتهاء مع حفظ حواراتك في الدفتر.</p>
+      <div class="badge">دينيز × تيو</div>
+      <h1>لعبة الحوارات ورياكشن تيو</h1>
+      <p>خمّن من القائل، اكتب ردك على دينيز أو تيو، وشاهد رياكشن تيو فوراً مع حفظ حواراتك في الدفتر.</p>
     </header>
 
-    <div class="container">
-        <div class="games-grid">
-            <!-- لعبة من القائل -->
-            <section class="panel">
-                <div>
-                    <div class="panel-top">
-                        <h3>١. من القائل؟</h3>
-                        <span class="score-pill" id="scoreBadge">النقاط: 0</span>
-                    </div>
-                    <p style="color: var(--muted); font-size: 0.88rem; margin-top: 0.35rem;">
-                        اختر الشخصية الأقرب لنبرة هذه الجملة:
-                    </p>
-                    <div class="quote-box" id="whoSaidQuote"></div>
-                </div>
-
-                <div>
-                    <div class="guess-choices">
-                        <button class="btn-deniz" onclick="checkWhoSaid('deniz')">دينيز</button>
-                        <button class="btn-teo" onclick="checkWhoSaid('teo')">تيو</button>
-                    </div>
-                    <div class="feedback" id="whoSaidFeedback">اختر دينيز أو تيو لمعرفة النتيجة.</div>
-                    <div class="actions-row">
-                        <button class="btn-secondary" onclick="nextWhoSaid()">جملة أخرى ↻</button>
-                    </div>
-                </div>
-            </section>
-
-            <!-- لعبة رد المتابع على دينيز أو تيو + رياكشن تيو -->
-            <section class="panel">
-                <div>
-                    <div class="panel-top">
-                        <h3>٢. رد المتابع على دينيز أو تيو</h3>
-                        <span class="score-pill" id="targetLabelBadge">الرد على: دينيز</span>
-                    </div>
-
-                    <div class="controls-row">
-                        <select id="targetCharacterSelect" onchange="switchTargetCharacter()">
-                            <option value="deniz">الرد على شخصية: دينيز</option>
-                            <option value="teo">الرد على شخصية: تيو</option>
-                        </select>
-                        <button class="btn-secondary" onclick="nextPrompt()">جملة أخرى ↻</button>
-                    </div>
-
-                    <div id="promptDisplay"></div>
-
-                    <textarea id="followerReplyInput" placeholder="اكتب ردك كمتابع هنا... (مثلاً: رد مباشر، تحليل، أو مناوشة)"></textarea>
-                </div>
-
-                <div>
-                    <div class="actions-row">
-                        <button class="btn-primary" onclick="submitFollowerReply()">إرسال الرد ورياكشن تيو</button>
-                    </div>
-
-                    <div class="feedback" id="replyStatus">
-                        بعد الانتهاء من كتابة ردك، سيظهر رياكشن تيو هنا ويُحفظ حوارك في الدفتر.
-                    </div>
-
-                    <div class="teo-reaction-card" id="teoReactionBox">
-                        <div class="reaction-header">
-                            <span class="reaction-who">رياكشن تيو بعد الانتهاء</span>
-                            <span class="reaction-mood" id="teoReactionMood">تحليل</span>
-                        </div>
-                        <p class="reaction-text" id="teoReactionText"></p>
-                    </div>
-                </div>
-            </section>
+    <div class="grid-2">
+      <!-- ١. من القائل؟ -->
+      <section class="card">
+        <div class="card-header">
+          <h2>١. من القائل؟</h2>
+          <span class="pill" id="scorePill">النقاط: 0</span>
         </div>
+        <p style="margin:0;color:var(--muted);font-size:0.92rem;">اختر الشخصية الأقرب لنبرة هذه الجملة:</p>
+        <div class="quote-box" id="guessQuote"></div>
+        <div class="btn-row">
+          <button onclick="checkSpeaker('دينيز')">دينيز</button>
+          <button onclick="checkSpeaker('تيو')">تيو</button>
+          <button onclick="nextGuessQuestion()">جملة أخرى ↻</button>
+        </div>
+        <div class="feedback" id="guessFeedback">اختر دينيز أو تيو لمعرفة النتيجة.</div>
+      </section>
 
-        <!-- دفتر حوارات دينيز وتيو -->
-        <section class="vault" id="vaultSection">
-            <h2>💬 دفتر حوارات دينيز وتيو</h2>
-            <p>يجمع ردودكم وحواراتكم المفضلة، ويمكنك إضافة أو تعديل أو تمييز أي سطر بسهولة.</p>
-
-            <form class="vault-form" onsubmit="addVaultItem(event)">
-                <select id="vaultSpeakerSelect">
-                    <option value="viewer">رد المتابع</option>
-                    <option value="deniz">دينيز</option>
-                    <option value="teo">تيو</option>
-                    <option value="both">دينيز × تيو</option>
-                </select>
-                <input type="text" id="vaultTextInput" placeholder="اكتب حواراً أو ردّاً جديداً لإضافته للدفتر..." required>
-                <button type="submit">إضافة للدفتر</button>
-            </form>
-
-            <ul class="quotes-list" id="vaultList"></ul>
-        </section>
+      <!-- ٢. رد المتابع -->
+      <section class="card">
+        <div class="card-header">
+          <h2>٢. رد المتابع على دينيز أو تيو</h2>
+          <span class="pill" id="targetPill">الرد على: دينيز</span>
+        </div>
+        <div class="btn-row" style="margin-top:0;">
+          <select id="targetSelect" onchange="changeTarget()" style="max-width:220px;">
+            <option value="دينيز">الرد على شخصية: دينيز</option>
+            <option value="تيو">الرد على شخصية: تيو</option>
+          </select>
+          <button onclick="nextFollowerPrompt()">جملة أخرى ↻</button>
+        </div>
+        <div class="quote-box" id="followerPromptBox"></div>
+        <textarea id="followerReplyInput" placeholder="اكتب ردك كمتابع هنا... (مثلاً: رد مباشر، تحليل، أو مناوشة)"></textarea>
+        <div class="btn-row">
+          <button class="primary" onclick="submitFollowerReply()">إرسال الرد ورياكشن تيو</button>
+        </div>
+        <div class="feedback" id="theoReactionBox">بعد الانتهاء من كتابة ردك، سيظهر رياكشن تيو هنا ويُحفظ حوارك في الدفتر.</div>
+      </section>
     </div>
 
-    <footer>
-        مساحة حوارات دينيز وتيو ✨
-    </footer>
+    <!-- ٣. دفتر الحوارات -->
+    <section class="card">
+      <div class="card-header">
+        <h2>💬 دفتر حوارات دينيز وتيو</h2>
+        <span class="pill" id="nbCount">0 سطر</span>
+      </div>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:0.92rem;">
+        يجمع ردودكم وحواراتكم المفضلة، ويمكنك إضافة أو تعديل أو تمييز أي سطر بسهولة.
+      </p>
 
-    <script>
-        const whoSaidData = [
-            {
-                quote: "«لو أخذنا كلامك بجدية، وش بيتغير؟»",
-                who: "deniz",
-                why: "سؤال مباشر يقلب النقاش ويختبر الجدية يوافق نبرة دينيز."
-            },
-            {
-                quote: "«تبتعد بمجرد ما يقترب النقاش من نقطة حقيقية.»",
-                who: "teo",
-                why: "قراءة النمط السلوكي وتفكيك ردة الفعل بأسلوب تحليلي يوافق نبرة تيو."
-            },
-            {
-                quote: "«هالمرة ما عندي رد جاهز.»",
-                who: "teo",
-                why: "توقف نادر من تيو عندما يواجه لحظة لا يملك لها صياغة مسبقة."
-            },
-            {
-                quote: "«طيب وش المعنى الحقيقي وراه؟»",
-                who: "deniz",
-                why: "الذهاب مباشرة إلى جوهر الجملة دون تجميل يميّز دينيز."
-            }
-        ];
+      <div class="filter-row">
+        <button class="filter-btn active" data-filter="الكل" onclick="setFilter('الكل', this)">الكل</button>
+        <button class="filter-btn" data-filter="رد المتابع" onclick="setFilter('رد المتابع', this)">رد المتابع</button>
+        <button class="filter-btn" data-filter="دينيز" onclick="setFilter('دينيز', this)">دينيز</button>
+        <button class="filter-btn" data-filter="تيو" onclick="setFilter('تيو', this)">تيو</button>
+        <button class="filter-btn" data-filter="دينيز × تيو" onclick="setFilter('دينيز × تيو', this)">دينيز × تيو</button>
+      </div>
 
-        const promptsByTarget = {
-            deniz: [
-                { speaker: "deniz", text: "تقول إني أتجنب، طيب لو بقيت هنا وقلت اللي ببالي، وش بيصير؟" },
-                { speaker: "deniz", text: "ليش كل ما وصلنا لنقطة واضحة تحاول تشرحها من زاوية ثانية؟" },
-                { speaker: "deniz", text: "تتوقع إني بقول إيش الحين؟" }
-            ],
-            teo: [
-                { speaker: "teo", text: "أحياناً المزح أسهل من الاعتراف." },
-                { speaker: "teo", text: "هالمرة ما عندي رد جاهز." },
-                { speaker: "teo", text: "تبتعد بمجرد ما يقترب النقاش من نقطة حقيقية." }
-            ]
-        };
+      <div class="btn-row" style="margin-top:0;">
+        <select id="nbCategory" style="max-width:190px;">
+          <option value="دينيز × تيو">دينيز × تيو</option>
+          <option value="دينيز">دينيز</option>
+          <option value="تيو">تيو</option>
+          <option value="رد المتابع">رد المتابع</option>
+        </select>
+        <input type="text" id="nbText" placeholder="اكتب حواراً أو ردّاً جديداً لإضافته للدفتر..." style="flex:1;min-width:220px;" />
+        <button class="primary" onclick="addNotebookEntry()">إضافة للدفتر</button>
+      </div>
 
-        const teoReactions = [
-            {
-                mood: "نظرة تحليلية",
-                text: "تيو: «همم... ردك لقط النقطة الحساسة بسرعة، بس السؤال الحقيقي: هل هذا اللي كنت تقصده فعلاً ولا بس أول فكرة خطرت لك؟»"
-            },
-            {
-                mood: "مناوشة هادئة",
-                text: "تيو: «حبيت الثقة في الرد، حتى لو تركت باباً صغيراً للهروب لو احتجت.»"
-            },
-            {
-                mood: "اعتراف غير متوقع",
-                text: "تيو: «صراحة؟ ما توقعت ردك يجي بهالزاوية... خلّاني أوقف وأعيد حساباتي لحظة.»"
-            },
-            {
-                mood: "نقد بنّاء",
-                text: "تيو: «السطر واضح، بس فيه نبرة دفاع خفيفة مستخبية بين الكلمات—وهذا أكثر جزء مثير للاهتمام.»"
-            }
-        ];
+      <ul class="notebook-list" id="notebookList"></ul>
+    </section>
+  </div>
 
-        let whoIdx = 0;
-        let score = 0;
-        let answeredWho = false;
-        let promptIndices = { deniz: 0, teo: 0 };
-        let reactionCounter = 0;
+  <script>
+    const guessQuestions = [
+      { text: "لو أخذنا كلامك بجدية، وش بيتغير فعلاً؟", speaker: "دينيز", note: "تحدٍ مباشر ومباغتة للواقع." },
+      { text: "تبتعد بمجرد ما يقترب النقاش من نقطة حقيقية.", speaker: "تيو", note: "ملاحظة باردة ودقيقة للانسحاب." },
+      { text: "طيب لو بقيت هنا وقلت اللي ببالي، وش بيصير؟", speaker: "دينيز", note: "اختبار للحدود قبل المواجهة." },
+      { text: "أنت ترد على الكلمات، بس تتجاهل السبب اللي خلاها تنقال.", speaker: "تيو", note: "تفكيك خلفية الكلام." },
+      { text: "ليش دايم تحوّل الموضوع لسؤال أول ما نحس إننا وصلنا؟", speaker: "تيو", note: "رصد مراوغة لغوية." },
+      { text: "مو كل صمت معناه موافقة، بعضه بس تعب من الشرح.", speaker: "دينيز", note: "نبرة تأملية هادئة." },
+      { text: "لو كنت مكانك، ما كنت بعتذر... كنت بقول وش أبي من البداية.", speaker: "دينيز", note: "وضوح حاد وصريح." },
+      { text: "وش رايك نوقف تمثيل ونقول الكلام بدون تجميل؟", speaker: "دينيز", note: "دعوة لكسر الحواجز." },
+      { text: "إذا كنت متأكد من كلامك، ليش صوتك متردد؟", speaker: "تيو", note: "التقاط التناقض بين الجرأة والنبرة." },
+      { text: "نحن ما اختلفنا على الفكرة، اختلفنا على مين يبدأ بالاعتراف.", speaker: "تيو", note: "تشخيص جذر الخلاف." },
+      { text: "كل مرة تحط شرط، تخلّي الموضوع أصعب بلا داعي.", speaker: "دينيز", note: "رصد تعقيد الأمور." },
+      { text: "أنا أسمعك، بس سؤالي: هل أنت فعلاً تسمع نفسك؟", speaker: "تيو", note: "قلب زاوية النظر." },
+      { text: "لو كان الأمر بسيط مثل ما تقول، ما وقفنا هنا من بدري.", speaker: "دينيز", note: "اختبار ادعاء البساطة." },
+      { text: "العتب يجي من الاهتمام، بس الإهمال يجي بصمت ما يسأل.", speaker: "تيو", note: "مقارنة بين نبرتين." },
+      { text: "تغيّر لهجتك فجأة أول ما تحس إنك انكشفت.", speaker: "تيو", note: "ملاحظة لحظة التحول." },
+      { text: "وش الفايدة من الكلام الكبير إذا الفعل واقف مكانه؟", speaker: "دينيز", note: "قياس الصدق بالفعل." },
+      { text: "أحياناً نحاول نبرر موقفنا، وحنا أساساً عارفين إننا أخطأنا.", speaker: "تيو", note: "اعتراف مبطّن بالنفس." },
+      { text: "لا تعطيني إجابة جاهزة عشان تسكتني، عطني رأيك الصدقي.", speaker: "دينيز", note: "رفض الإجابات المعلّبة." }
+    ];
 
-        function renderWhoSaid() {
-            const item = whoSaidData[whoIdx];
-            answeredWho = false;
-            document.getElementById('whoSaidQuote').innerText = item.quote;
-            const fb = document.getElementById('whoSaidFeedback');
-            fb.className = 'feedback';
-            fb.innerText = 'اختر دينيز أو تيو لمعرفة النتيجة.';
-        }
+    const followerPrompts = {
+      "دينيز": [
+        "تقول إني أتجنب، طيب لو بقيت هنا وقلت اللي ببالي، وش بيصير؟",
+        "وش الشيء اللي لو تغير اليوم، يخلينا نرجع نتكلم بنفس البساطة؟",
+        "الشيء اللي ما انقال في وقته، هل له قيمة لو انقال متأخر؟",
+        "لو قلت لك إني ما قصدت أضايقك، بتاخذ كلامي على ظاهره ولا بتحفر وراه؟",
+        "لو قمت ومشيت الحين، بتناديني ولا بتعتبرها راحة لك؟",
+        "لو عطيتك المساحة كاملة تقول كل شيء، بتقوله ولا بتتراجع؟",
+        "لو شفت نفسك من زاويتي لدقيقة، وش أول شيء بتغيره في طريقتك؟"
+      ],
+      "تيو": [
+        "لو قلت لك إن كلامي ما كان بقصد جرح، بتصدق ولا بتدور معنى ثاني؟",
+        "إذا كل مرة أفتح فيها باب، تسألني ليش فتحته... متى بنوصل لشيء واضح؟",
+        "لو اختبرتك الحين وقلت لك اختر بدون تردد، وش بتختار؟",
+        "إذا كل نقاش ينتهي بنقطة الصفر، وش اللي يخلينا نكمل؟",
+        "متى آخر مرة صدّقت كلام انقال لك بدون ما تشكك في نيته؟",
+        "ليش دايم نفتح الملفات القديمة يوم يكون الحاضر محتاج هدوء؟",
+        "بين إنك تكون صح، وبين إننا نرتاح... وش تختار الحين؟"
+      ]
+    };
 
-        function checkWhoSaid(choice) {
-            if (answeredWho) return;
-            answeredWho = true;
-            const item = whoSaidData[whoIdx];
-            const fb = document.getElementById('whoSaidFeedback');
-            const label = item.who === 'deniz' ? 'دينيز' : 'تيو';
+    const theoReactions = [
+      "همم... ردك لقط النقطة الحساسة بسرعة، بس السؤال الحقيقي: هل هذا اللي كنت تقصده فعلاً ولا بس أول فكرة خطرت لك؟",
+      "مثير للاهتمام... وضوحك هنا كشف زاوية ما كانت باينة في البداية.",
+      "طيب، خلّينا نكون صريحين: الرد سريع، بس هل يغلق الباب ولا يفتحه أكثر؟",
+      "مناوشة ذكية... بس لو انعكس السؤال عليك، وش بيكون ردك؟",
+      "هنا بالضبط يبدأ النقاش الحقيقي بعيد عن المجاملات."
+    ];
 
-            if (choice === item.who) {
-                score += 10;
-                document.getElementById('scoreBadge').innerText = `النقاط: ${score}`;
-                fb.className = 'feedback ok';
-                fb.innerText = `ممتاز! القائل هو ${label}. ${item.why}`;
-            } else {
-                fb.className = 'feedback err';
-                fb.innerText = `الأقرب هو ${label}. ${item.why}`;
-            }
-        }
+    let score = 0;
+    let currentGuessIndex = 0;
+    let currentTarget = "دينيز";
+    let currentPromptIndex = 0;
+    let activeFilter = "الكل";
+    let notebook = JSON.parse(localStorage.getItem("theoDenisNotebook") || "[]");
 
-        function nextWhoSaid() {
-            whoIdx = (whoIdx + 1) % whoSaidData.length;
-            renderWhoSaid();
-        }
+    if (notebook.length === 0) {
+      notebook = [
+        { id: 1, category: "دينيز", text: "لو أخذنا كلامك بجدية، وش بيتغير فعلاً؟", starred: true },
+        { id: 2, category: "تيو", text: "تبتعد بمجرد ما يقترب النقاش من نقطة حقيقية.", starred: false }
+      ];
+    }
 
-        function currentPromptObj() {
-            const target = document.getElementById('targetCharacterSelect').value;
-            const list = promptsByTarget[target];
-            return list[promptIndices[target] % list.length];
-        }
+    function saveNotebook() {
+      localStorage.setItem("theoDenisNotebook", JSON.stringify(notebook));
+    }
 
-        function renderPrompt() {
-            const target = document.getElementById('targetCharacterSelect').value;
-            const badge = document.getElementById('targetLabelBadge');
-            badge.innerText = target === 'deniz' ? 'الرد على: دينيز' : 'الرد على: تيو';
+    function renderGuessQuestion() {
+      const q = guessQuestions[currentGuessIndex];
+      document.getElementById("guessQuote").textContent = `«${q.text}»`;
+      document.getElementById("guessFeedback").textContent = "اختر دينيز أو تيو لمعرفة النتيجة.";
+    }
 
-            const p = currentPromptObj();
-            const box = document.getElementById('promptDisplay');
-            if (p.speaker === 'deniz') {
-                box.innerHTML = `<div class="line-deniz"><span class="who-d">دينيز:</span> "${p.text}"</div>`;
-            } else {
-                box.innerHTML = `<div class="line-teo"><span class="who-t">تيو:</span> "${p.text}"</div>`;
-            }
-        }
+    function nextGuessQuestion() {
+      currentGuessIndex = (currentGuessIndex + 1) % guessQuestions.length;
+      renderGuessQuestion();
+    }
 
-        function switchTargetCharacter() {
-            renderPrompt();
-        }
+    function checkSpeaker(choice) {
+      const q = guessQuestions[currentGuessIndex];
+      const fb = document.getElementById("guessFeedback");
+      if (choice === q.speaker) {
+        score += 10;
+        document.getElementById("scorePill").textContent = `النقاط: ${score}`;
+        fb.innerHTML = `<span class="ok">إصابة!</span> القائل الأقرب هو <strong>${q.speaker}</strong> — ${q.note}`;
+      } else {
+        fb.innerHTML = `<span class="warn">مو بالضبط.</span> النبرة أقرب لـ <strong>${q.speaker}</strong> — ${q.note}`;
+      }
+    }
 
-        function nextPrompt() {
-            const target = document.getElementById('targetCharacterSelect').value;
-            promptIndices[target] += 1;
-            renderPrompt();
-            document.getElementById('followerReplyInput').value = '';
-        }
+    function renderFollowerPrompt() {
+      const list = followerPrompts[currentTarget];
+      const text = list[currentPromptIndex % list.length];
+      document.getElementById("targetPill").textContent = `الرد على: ${currentTarget}`;
+      document.getElementById("followerPromptBox").innerHTML = `<strong>${currentTarget}:</strong> "${text}"`;
+    }
 
-        function submitFollowerReply() {
-            const target = document.getElementById('targetCharacterSelect').value;
-            const p = currentPromptObj();
-            const reply = document.getElementById('followerReplyInput').value.trim();
-            const statusEl = document.getElementById('replyStatus');
+    function changeTarget() {
+      currentTarget = document.getElementById("targetSelect").value;
+      currentPromptIndex = 0;
+      renderFollowerPrompt();
+    }
 
-            if (!reply) {
-                statusEl.className = 'feedback err';
-                statusEl.innerText = 'اكتب ردك أولاً قبل الضغط على إرسال.';
-                return;
-            }
+    function nextFollowerPrompt() {
+      currentPromptIndex++;
+      renderFollowerPrompt();
+    }
 
-            const targetName = target === 'deniz' ? 'دينيز' : 'تيو';
-            const rx = teoReactions[reactionCounter % teoReactions.length];
-            reactionCounter += 1;
+    function submitFollowerReply() {
+      const reply = document.getElementById("followerReplyInput").value.trim();
+      if (!reply) {
+        document.getElementById("theoReactionBox").innerHTML = `<span class="warn">اكتب ردك أولاً قبل الإرسال.</span>`;
+        return;
+      }
+      const promptText = followerPrompts[currentTarget][currentPromptIndex % followerPrompts[currentTarget].length];
+      const reaction = theoReactions[Math.floor(Math.random() * theoReactions.length)];
+      document.getElementById("theoReactionBox").innerHTML = `<strong>تيو:</strong> «${reaction}»`;
 
-            const rxBox = document.getElementById('teoReactionBox');
-            document.getElementById('teoReactionMood').innerText = rx.mood;
-            document.getElementById('teoReactionText').innerText = rx.text;
-            rxBox.classList.add('active');
+      notebook.unshift({
+        id: Date.now(),
+        category: "رد المتابع",
+        text: `رد على ${currentTarget} («${promptText}»): «${reply}» — تيو: «${reaction}»`,
+        starred: false
+      });
+      saveNotebook();
+      renderNotebook();
+      document.getElementById("followerReplyInput").value = "";
+    }
 
-            vaultItems.unshift({
-                speaker: 'viewer',
-                text: `رد على ${targetName} («${p.text}»): «${reply}» — ${rx.text}`,
-                fav: false
-            });
-            saveAndRenderVault();
+    function setFilter(filter, btn) {
+      activeFilter = filter;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderNotebook();
+    }
 
-            statusEl.className = 'feedback ok';
-            statusEl.innerText = 'تم تسجيل ردك ورياكشن تيو وحفظهما في الدفتر بالأسفل.';
-            document.getElementById('followerReplyInput').value = '';
-        }
+    function addNotebookEntry() {
+      const cat = document.getElementById("nbCategory").value;
+      const input = document.getElementById("nbText");
+      const text = input.value.trim();
+      if (!text) return;
+      notebook.unshift({
+        id: Date.now(),
+        category: cat,
+        text,
+        starred: false
+      });
+      saveNotebook();
+      renderNotebook();
+      input.value = "";
+    }
 
-        let vaultItems = JSON.parse(localStorage.getItem('deniz_teo_vault_v2')) || [
-            { speaker: 'deniz', text: 'لو أخذنا كلامك بجدية، وش بيتغير؟', fav: true },
-            { speaker: 'teo', text: 'تبتعد بمجرد ما يقترب النقاش من نقطة حقيقية.', fav: false }
-        ];
+    function toggleStar(id) {
+      notebook = notebook.map(item => item.id === id ? { ...item, starred: !item.starred } : item);
+      saveNotebook();
+      renderNotebook();
+    }
 
-        function speakerPill(sp) {
-            if (sp === 'deniz') return `<span class="pill p-deniz">دينيز</span>`;
-            if (sp === 'teo') return `<span class="pill p-teo">تيو</span>`;
-            if (sp === 'viewer') return `<span class="pill p-viewer">رد المتابع + رياكشن تيو</span>`;
-            return `<span class="pill p-both">دينيز × تيو</span>`;
-        }
+    function editEntry(id) {
+      const item = notebook.find(i => i.id === id);
+      if (!item) return;
+      const updated = prompt("عدّل نص السطر:", item.text);
+      if (updated && updated.trim()) {
+        item.text = updated.trim();
+        saveNotebook();
+        renderNotebook();
+      }
+    }
 
-        function saveAndRenderVault() {
-            localStorage.setItem('deniz_teo_vault_v2', JSON.stringify(vaultItems));
-            const list = document.getElementById('vaultList');
-            list.innerHTML = '';
+    function deleteEntry(id) {
+      notebook = notebook.filter(i => i.id !== id);
+      saveNotebook();
+      renderNotebook();
+    }
 
-            vaultItems.forEach((item, idx) => {
-                const li = document.createElement('li');
-                li.className = `quote-item q-${item.speaker}`;
-                li.innerHTML = `
-                    <div>
-                        ${speakerPill(item.speaker)}
-                        <span>${item.text}</span>
-                    </div>
-                    <div class="item-actions">
-                        <button class="btn-mini" onclick="editVaultItem(${idx})">تعديل</button>
-                        <button class="btn-mini fav" onclick="toggleVaultFav(${idx})">${item.fav ? '★ مميز' : '☆ تمييز'}</button>
-                        <button class="btn-mini del" onclick="deleteVaultItem(${idx})">حذف</button>
-                    </div>
-                `;
-                list.appendChild(li);
-            });
-        }
+    function renderNotebook() {
+      const listEl = document.getElementById("notebookList");
+      const filtered = activeFilter === "الكل"
+        ? notebook
+        : notebook.filter(i => i.category === activeFilter);
 
-        function addVaultItem(e) {
-            e.preventDefault();
-            const speaker = document.getElementById('vaultSpeakerSelect').value;
-            const input = document.getElementById('vaultTextInput');
-            if (input.value.trim()) {
-                vaultItems.unshift({ speaker, text: input.value.trim(), fav: false });
-                input.value = '';
-                saveAndRenderVault();
-            }
-        }
+      document.getElementById("nbCount").textContent = `${filtered.length} سطر`;
+      listEl.innerHTML = filtered.map(item => `
+        <li class="nb-item ${item.starred ? "starred" : ""}">
+          <div>
+            <div class="nb-meta">${item.category}</div>
+            <div>${item.text}</div>
+          </div>
+          <div class="nb-actions">
+            <button onclick="toggleStar(${item.id})">${item.starred ? "★ مميز" : "☆ تمييز"}</button>
+            <button onclick="editEntry(${item.id})">تعديل</button>
+            <button onclick="deleteEntry(${item.id})">حذف</button>
+          </div>
+        </li>
+      `).join("");
+    }
 
-        function editVaultItem(idx) {
-            const updated = prompt('عدّل النص في الدفتر:', vaultItems[idx].text);
-            if (updated !== null && updated.trim()) {
-                vaultItems[idx].text = updated.trim();
-                saveAndRenderVault();
-            }
-        }
-
-        function toggleVaultFav(idx) {
-            vaultItems[idx].fav = !vaultItems[idx].fav;
-            saveAndRenderVault();
-        }
-
-        function deleteVaultItem(idx) {
-            vaultItems.splice(idx, 1);
-            saveAndRenderVault();
-        }
-
-        renderWhoSaid();
-        renderPrompt();
-        saveAndRenderVault();
-    </script>
+    renderGuessQuestion();
+    renderFollowerPrompt();
+    renderNotebook();
+  </script>
 </body>
 </html>
