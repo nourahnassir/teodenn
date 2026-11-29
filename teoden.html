@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حوارات دينيز وتيومان | فعاليات، تحليلات ولعبة حوارية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #14171f;
+            --surface: #1e2330;
+            --surface-soft: #262d3d;
+            --deniz: #4ecdc4;
+            --deniz-bg: rgba(78, 205, 196, 0.11);
+            --deniz-border: rgba(78, 205, 196, 0.45);
+            --teoman: #ff6b6b;
+            --teoman-bg: rgba(255, 107, 107, 0.11);
+            --teoman-border: rgba(255, 107, 107, 0.45);
+            --gold: #f7b731;
+            --purple: #a29bfe;
+            --success: #2ecc71;
+            --text: #f1f2f6;
+            --muted: #a4b0be;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        header {
+            background: radial-gradient(circle at top right, rgba(78, 205, 196, 0.18), transparent 45%),
+                        radial-gradient(circle at top left, rgba(255, 107, 107, 0.18), transparent 45%),
+                        var(--surface);
+            padding: 3.5rem 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .duo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            padding: 0.45rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.92rem;
+            margin-bottom: 1rem;
+        }
+
+        .chip-deniz {
+            color: var(--deniz);
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .chip-deniz::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--deniz);
+        }
+
+        .chip-teoman {
+            color: var(--teoman);
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .chip-teoman::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--teoman);
+        }
+
+        header h1 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            margin-bottom: 0.6rem;
+        }
+
+        header h1 span.d { color: var(--deniz); }
+        header h1 span.t { color: var(--teoman); }
+
+        header p {
+            color: var(--muted);
+            max-width: 640px;
+            margin: 0 auto 1.6rem;
+            font-size: 1.05rem;
+        }
+
+        .spin-btn {
+            background: linear-gradient(135deg, var(--deniz), #2ea89f);
+            color: #0e1318;
+            border: none;
+            padding: 0.85rem 1.9rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: 0 8px 24px rgba(78, 205, 196, 0.25);
+        }
+
+        .spin-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(78, 205, 196, 0.35);
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 2.2rem 1.5rem;
+        }
+
+        .section-heading {
+            margin-bottom: 1.2rem;
+        }
+
+        .section-heading h2 {
+            font-size: 1.55rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin-bottom: 2.2rem;
+        }
+
+        .filter-btn {
+            background: var(--surface);
+            color: var(--muted);
+            border: 1px solid var(--border);
+            padding: 0.55rem 1.3rem;
+            border-radius: 25px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--surface-soft);
+            color: var(--text);
+            border-color: var(--gold);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
+            gap: 1.4rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card.lead-deniz { border-top: 3px solid var(--deniz); }
+        .card.lead-teoman { border-top: 3px solid var(--teoman); }
+        .card.lead-both { border-top: 3px solid var(--gold); }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(247, 183, 49, 0.45);
+        }
+
+        .card-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.25rem 0.75rem;
+            border-radius: 10px;
+            background: rgba(247, 183, 49, 0.14);
+            color: var(--gold);
+            width: fit-content;
+        }
+
+        .vibe-badge {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.22rem 0.7rem;
+            border-radius: 10px;
+        }
+
+        .vibe-deniz {
+            background: var(--deniz-bg);
+            color: var(--deniz);
+            border: 1px solid var(--deniz-border);
+        }
+
+        .vibe-teoman {
+            background: var(--teoman-bg);
+            color: var(--teoman);
+            border: 1px solid var(--teoman-border);
+        }
+
+        .vibe-both {
+            background: rgba(247, 183, 49, 0.12);
+            color: var(--gold);
+            border: 1px solid rgba(247, 183, 49, 0.35);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .dialogue-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            margin-bottom: 1rem;
+        }
+
+        .line-deniz {
+            background: var(--deniz-bg);
+            border-right: 3px solid var(--deniz);
+            padding: 0.65rem 0.85rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            color: #eafaf9;
+        }
+
+        .line-teoman {
+            background: var(--teoman-bg);
+            border-right: 3px solid var(--teoman);
+            padding: 0.65rem 0.85rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            color: #fff0f0;
+        }
+
+        .line-note {
+            background: var(--surface-soft);
+            border-right: 3px solid var(--gold);
+            padding: 0.65rem 0.85rem;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            color: #f6e7c1;
+        }
+
+        .who-d {
+            color: var(--deniz);
+            font-weight: 800;
+            margin-left: 0.25rem;
+        }
+
+        .who-t {
+            color: var(--teoman);
+            font-weight: 800;
+            margin-left: 0.25rem;
+        }
+
+        .card p.desc {
+            color: var(--muted);
+            font-size: 0.94rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 0.9rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .save-btn {
+            background: transparent;
+            color: var(--deniz);
+            border: 1px solid var(--deniz);
+            padding: 0.35rem 0.85rem;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .save-btn:hover {
+            background: var(--deniz);
+            color: #0e1318;
+        }
+
+        /* Analysis Section */
+        .analysis-section {
+            margin-bottom: 3.5rem;
+        }
+
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 1.4rem;
+        }
+
+        .analysis-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 1.6rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .analysis-tag {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.25rem 0.75rem;
+            border-radius: 10px;
+            background: rgba(162, 155, 254, 0.16);
+            color: var(--purple);
+            margin-bottom: 0.7rem;
+            width: fit-content;
+        }
+
+        .analysis-card h3 {
+            font-size: 1.22rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .excerpt-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            margin-bottom: 0.95rem;
+        }
+
+        .points-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 0.4rem;
+        }
+
+        .points-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            margin-bottom: 1rem;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .points-list li::before {
+            content: "• ";
+            color: var(--gold);
+            font-weight: 800;
+        }
+
+        .closing-question {
+            background: var(--surface-soft);
+            border: 1px dashed rgba(247, 183, 49, 0.45);
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+            font-size: 0.92rem;
+        }
+
+        .closing-question strong {
+            color: var(--gold);
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .try-prompt-btn {
+            align-self: flex-start;
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 0.4rem 0.9rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .try-prompt-btn:hover {
+            background: var(--gold);
+            color: #14171f;
+        }
+
+        /* Interactive Dialogue Game */
+        .game-section {
+            margin-bottom: 3.5rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 2rem;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.2rem;
+        }
+
+        .game-box {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 1.4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .game-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .game-box h3 {
+            font-size: 1.18rem;
+        }
+
+        .score-pill {
+            background: var(--surface-soft);
+            color: var(--gold);
+            border: 1px solid rgba(247, 183, 49, 0.35);
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 800;
+        }
+
+        .mystery-quote {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1rem;
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        .guess-choices {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.7rem;
+        }
+
+        .guess-btn {
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+            background: transparent;
+        }
+
+        .guess-deniz {
+            color: var(--deniz);
+            border: 1.5px solid var(--deniz-border);
+        }
+
+        .guess-deniz:hover {
+            background: var(--deniz-bg);
+        }
+
+        .guess-teoman {
+            color: var(--teoman);
+            border: 1.5px solid var(--teoman-border);
+        }
+
+        .guess-teoman:hover {
+            background: var(--teoman-bg);
+        }
+
+        .feedback-box {
+            min-height: 54px;
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 0.75rem 0.9rem;
+            font-size: 0.9rem;
+            color: var(--muted);
+            border: 1px solid var(--border);
+        }
+
+        .feedback-box.ok {
+            border-color: rgba(46, 204, 113, 0.45);
+            color: #d4f8e2;
+        }
+
+        .feedback-box.wrong {
+            border-color: rgba(255, 107, 107, 0.45);
+            color: #ffd9d9;
+        }
+
+        .next-round-btn {
+            align-self: flex-start;
+            background: var(--surface-soft);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.88rem;
+        }
+
+        .next-round-btn:hover {
+            border-color: var(--gold);
+        }
+
+        .complete-textarea {
+            width: 100%;
+            min-height: 82px;
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.75rem 0.9rem;
+            font-size: 0.93rem;
+            resize: vertical;
+            outline: none;
+        }
+
+        .complete-textarea:focus {
+            border-color: var(--deniz);
+        }
+
+        .complete-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .hint-btn {
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 0.48rem 0.9rem;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.86rem;
+            cursor: pointer;
+        }
+
+        .save-line-btn {
+            background: var(--deniz);
+            color: #0e1318;
+            border: none;
+            padding: 0.48rem 1rem;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.86rem;
+            cursor: pointer;
+        }
+
+        /* Quotes & Dialogues Vault */
+        .vault {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 2rem;
+        }
+
+        .vault h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .vault > p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .quote-form {
+            display: grid;
+            grid-template-columns: 170px 1fr auto;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 680px) {
+            .quote-form {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .quote-form select,
+        .quote-form input {
+            background: var(--bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .quote-form select:focus,
+        .quote-form input:focus {
+            border-color: var(--deniz);
+        }
+
+        .quote-form button {
+            background: var(--teoman);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.4rem;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .quotes-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .quote-item {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1rem 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .quote-item.q-deniz { border-right: 4px solid var(--deniz); }
+        .quote-item.q-teoman { border-right: 4px solid var(--teoman); }
+        .quote-item.q-both { border-right: 4px solid var(--gold); }
+
+        .speaker-pill {
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.2rem 0.65rem;
+            border-radius: 8px;
+            margin-left: 0.5rem;
+        }
+
+        .sp-deniz { background: var(--deniz-bg); color: var(--deniz); border: 1px solid var(--deniz-border); }
+        .sp-teoman { background: var(--teoman-bg); color: var(--teoman); border: 1px solid var(--teoman-border); }
+        .sp-both { background: rgba(247, 183, 49, 0.14); color: var(--gold); border: 1px solid rgba(247, 183, 49, 0.35); }
+
+        .quote-actions {
+            display: flex;
+            gap: 0.45rem;
+            flex-shrink: 0;
+        }
+
+        .btn-fav {
+            background: var(--surface-soft);
+            color: var(--gold);
+            border: 1px solid var(--border);
+            padding: 0.35rem 0.7rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .btn-remove {
+            background: rgba(231, 76, 60, 0.18);
+            color: #ff7675;
+            border: 1px solid rgba(231, 76, 60, 0.35);
+            padding: 0.35rem 0.7rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            z-index: 999;
+        }
+
+        .modal-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 470px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .modal-box h3 {
+            color: var(--gold);
+            margin: 0.6rem 0;
+            font-size: 1.4rem;
+        }
+
+        .close-btn {
+            margin-top: 1.4rem;
+            background: var(--deniz);
+            color: #0e1318;
+            border: none;
+            padding: 0.65rem 1.7rem;
+            border-radius: 10px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="duo-badge">
+            <span class="chip-deniz">دينيز · رد مباشر ومباغت</span>
+            <span>×</span>
+            <span class="chip-teoman">تيومان · تحليل ومنطق</span>
+        </div>
+        <h1>فعاليات <span class="d">دينيز</span> و<span class="t">تيومان</span></h1>
+        <p>مساحة تفاعلية لفعاليات وألعاب مستوحاة من حواراتهم، ردودهم السريعة، وتحليلاتهم التي لا تُفوَّت.</p>
+        <button class="spin-btn" onclick="pickRandomDialogueEvent()">🎭 اختر لنا فعالية حوارية الآن</button>
+    </header>
+
+    <div class="container">
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterItems('all', this)">الكل</button>
+            <button class="filter-btn" onclick="filterItems('banter', this)">مناوشات وردود سريعة</button>
+            <button class="filter-btn" onclick="filterItems('analysis', this)">تحليلات ونقاشات</button>
+            <button class="filter-btn" onclick="filterItems('honesty', this)">لحظات صدق وصراحة</button>
+        </div>
+
+        <div class="grid" id="activitiesGrid"></div>
+
+        <!-- قسم تحليل أبرز الحوارات -->
+        <section class="analysis-section">
+            <div class="section-heading">
+                <h2>🔍 تحليل أبرز حوارات دينيز وتيومان</h2>
+                <p>قراءة سريعة لأهم أنماط الحوار بينهم مع نقاط النقاش والأسئلة الختامية لفتح الحوار.</p>
+            </div>
+            <div class="analysis-grid" id="analysisGrid"></div>
+        </section>
+
+        <!-- اللعبة التفاعلية -->
+        <section class="game-section" id="dialogueGame">
+            <div class="section-heading">
+                <h2>🎮 لعبة: من القائل وتكملة الحوار؟</h2>
+                <p>اختبروا معرفتكم بأسلوب كل شخصية، ثم ألّفوا تكملة الحوار واحفظوها في دفتركم.</p>
+            </div>
+
+            <div class="game-grid">
+                <!-- تخمين من القائل -->
+                <div class="game-box">
+                    <div>
+                        <div class="game-header-row">
+                            <h3>١. تخمين من قال الجملة</h3>
+                            <span class="score-pill" id="scoreBadge">النقاط: 0</span>
+                        </div>
+                        <p style="color: var(--muted); font-size: 0.88rem; margin: 0.4rem 0 0.9rem;">
+                            اقرأ الجملة وقرّر: هل الأقرب لها نبرة دينيز أم تيومان؟
+                        </p>
+                        <div class="mystery-quote" id="mysteryQuoteText"></div>
+                    </div>
+
+                    <div>
+                        <div class="guess-choices">
+                            <button class="guess-btn guess-deniz" onclick="submitGuess('deniz')">دينيز</button>
+                            <button class="guess-btn guess-teoman" onclick="submitGuess('teoman')">تيومان</button>
+                        </div>
+                        <div class="feedback-box" id="guessFeedback" style="margin-top: 0.8rem;">
+                            اختر الشخصية لمعرفة النتيجة والتفسير.
+                        </div>
+                        <button class="next-round-btn" style="margin-top: 0.75rem;" onclick="nextGuessRound()">جولة جديدة ↻</button>
+                    </div>
+                </div>
+
+                <!-- تكملة الحوار -->
+                <div class="game-box">
+                    <div>
+                        <div class="game-header-row">
+                            <h3>٢. تكملة الحوار</h3>
+                            <span class="tag" id="promptTargetBadge">رد تيومان</span>
+                        </div>
+                        <div id="starterLineBox" style="margin: 0.7rem 0 0.85rem;"></div>
+                        <textarea class="complete-textarea" id="completionInput" placeholder="اكتب تكملة الحوار بأسلوبك أو بأسلوب الشخصية..."></textarea>
+                    </div>
+
+                    <div>
+                        <div class="complete-actions">
+                            <button class="hint-btn" onclick="showHintLine()">💡 إلهام مقترح</button>
+                            <button class="save-line-btn" onclick="saveCompletedDialogue()">حفظ في الدفتر</button>
+                            <button class="next-round-btn" onclick="nextPromptRound()">مشهد آخر ↻</button>
+                        </div>
+                        <div class="feedback-box" id="completeFeedback" style="margin-top: 0.8rem;">
+                            أكمل المشهد ثم احفظه مباشرة في دفتر الحوارات بالأسفل.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- دفتر الحوارات -->
+        <section class="vault" id="quotesVault">
+            <h2>💬 دفتر حوارات دينيز وتيومان</h2>
+            <p>سجّلوا أبرز الجمل والحوارات اللي لفتتكم أو ألّفوا حوارات جديدة بينهما.</p>
+
+            <form class="quote-form" onsubmit="addQuote(event)">
+                <select id="speakerSelect">
+                    <option value="both">دينيز × تيومان</option>
+                    <option value="deniz">دينيز</option>
+                    <option value="teoman">تيومان</option>
+                </select>
+                <input type="text" id="quoteInput" placeholder="اكتب الحوار أو الجملة هنا..." required>
+                <button type="submit">حفظ الحوار</button>
+            </form>
+
+            <ul class="quotes-list" id="quotesList"></ul>
+        </section>
+    </div>
+
+    <div class="modal" id="eventModal">
+        <div class="modal-box">
+            <span class="tag" id="mTag">فعالية</span>
+            <h3 id="mTitle">العنوان</h3>
+            <p id="mDesc" style="color: var(--muted); font-size: 0.95rem;"></p>
+            <button class="close-btn" onclick="closeModal()">تمام، نبدأ!</button>
+        </div>
+    </div>
+
+    <footer>
+        مساحة حوارات دينيز وتيومان ✨
+    </footer>
+
+    <script>
+        const activities = [
+            {
+                id: 1,
+                title: "كشف التعلق التجنبي",
+                category: "analysis",
+                categoryLabel: "تحليلات ونقاشات",
+                lead: "teoman",
+                vibeLabel: "محور تيومان التحليلي",
+                lines: [
+                    { speaker: "teoman", text: "التعلق التجنبي يشرح كثير من ردودك..." },
+                    { speaker: "deniz", text: "والله؟ كمل تحليلك خلنا نسمع." }
+                ],
+                desc: "فعالية نقاش: كل طرف يختار موقفاً أو سلوكاً ويحاول تفسيره بأسلوب تيومان التحليلي مع رد دينيز المباشر.",
+                time: "25 دقيقة"
+            },
+            {
+                id: 2,
+                title: "الرد غير المتوقع في 5 ثوانٍ",
+                category: "banter",
+                categoryLabel: "مناوشات وردود سريعة",
+                lead: "deniz",
+                vibeLabel: "إيقاع دينيز السريع",
+                lines: [
+                    { speaker: "deniz", text: "تتوقع إني بقول إيش الحين؟" },
+                    { speaker: "teoman", text: "أكيد عكس اللي في بالي." }
+                ],
+                desc: "لعبة سرعة بديهة: واحد يطرح سؤالاً أو استفزازاً لطيفاً، والثاني يرد بجملة قصيرة غير متوقعة تكسر الجدية.",
+                time: "15 دقيقة"
+            },
+            {
+                id: 3,
+                title: "ما وراء السخرية",
+                category: "honesty",
+                categoryLabel: "لحظات صدق وصراحة",
+                lead: "both",
+                vibeLabel: "تقاطع دينيز × تيومان",
+                lines: [
+                    { speaker: "teoman", text: "أحياناً المزح أسهل من الاعتراف." },
+                    { speaker: "deniz", text: "طيب وش المعنى الحقيقي وراه؟" }
+                ],
+                desc: "اختاروا جملة مازحة قيلت مؤخراً، واكتشفوا الفكرة أو الشعور الحقيقي المختبئ خلفها بصراحة وهدوء.",
+                time: "30 دقيقة"
+            },
+            {
+                id: 4,
+                title: "إعادة كتابة المشهد",
+                category: "banter",
+                categoryLabel: "مناوشات وردود سريعة",
+                lead: "deniz",
+                vibeLabel: "إيقاع دينيز السريع",
+                lines: [
+                    { speaker: "note", text: "تبديل الأدوار: كيف يرد دينيز بمنطق تيومان، وكيف يرد تيومان بعفوية دينيز؟" }
+                ],
+                desc: "تحدٍ تمثيلي وحواري: تبادلوا الأسلوب والمنطق في حوار قصير حول موقف يومي بسيط.",
+                time: "20 دقيقة"
+            },
+            {
+                id: 5,
+                title: "تشريح حوار من الحلقة",
+                category: "analysis",
+                categoryLabel: "تحليلات ونقاشات",
+                lead: "teoman",
+                vibeLabel: "محور تيومان التحليلي",
+                lines: [
+                    { speaker: "note", text: "تحديد لحظة التحول: متى يبدأ الوضوح ومتى يبدأ الدفاع عن النفس؟" }
+                ],
+                desc: "جلسة تحليل مشهد حواري: قسّموا الحوار إلى ثلاث مراحل (بداية، منعطف، خلاصة) وشاركوا ملاحظاتكم.",
+                time: "35 دقيقة"
+            },
+            {
+                id: 6,
+                title: "سؤال بلا دفاعات",
+                category: "honesty",
+                categoryLabel: "لحظات صدق وصراحة",
+                lead: "both",
+                vibeLabel: "تقاطع دينيز × تيومان",
+                lines: [
+                    { speaker: "note", text: "قاعدة الجولة: لا تبرير دفاعي، فقط إجابة واضحة ومباشرة." }
+                ],
+                desc: "كل طرف يكتب 3 أسئلة مستوحاة من حوارات الثنائي، والإجابة تكون صريحة ومختصرة.",
+                time: "25 دقيقة"
+            }
+        ];
+
+        const analysisItems = [
+            {
+                tag: "تحليل نفسي وحواري",
+                title: "مواجهة التعلق التجنبي في منتصف الكلام",
+                lines: [
+                    { speaker: "teoman", text: "تبتعد بمجرد ما يقترب النقاش من نقطة حقيقية." },
+                    { speaker: "deniz", text: "أو إني أشوف إن الابتعاد أحياناً أوضح من الكلام الطويل؟" }
+                ],
+                points: [
+                    "الانتقال السريع من محاولة الفهم إلى اختبار دفاعات الطرف الآخر.",
+                    "استخدام المنطق كدرع لحماية المساحة الشخصية أو كوسيلة لكشف التناقض.",
+                    "الفرق بين الهروب الحقيقي وبين إعادة ترتيب الأفكار قبل الاستجابة."
+                ],
+                question: "متى يصبح التحليل أداة لفهم الآخر، ومتى يتحول إلى مسافة تمنع القرب؟"
+            },
+            {
+                tag: "ديناميكية السخرية",
+                title: "السخرية كجسر مؤقت قبل الاعتراف",
+                lines: [
+                    { speaker: "deniz", text: "لو أخذنا كلامك بجدية، وش بيتغير؟" },
+                    { speaker: "teoman", text: "بيتغير إننا مضطرين نعترف باللي نعرفه أصلاً." }
+                ],
+                points: [
+                    "المناوشة الخفيفة تخفف حدة التوتر وتسمح بطرح أفكار حساسة دون انفعال مباشر.",
+                    "الرد الساخر قد يكون غطاءً لجملة صادقة لم يحن وقت قولها بشكل مباشر.",
+                    "الانتباه لنبرة ما بين السطور أهم من الكلمات الحرفية وحدها."
+                ],
+                question: "ما الفكرة التي يسهل قولها بالمزاح أو التلميح أكثر من قولها بصراحة مباشرة؟"
+            },
+            {
+                tag: "منعطف الصراحة",
+                title: "لحظة سقوط الردود الجاهزة",
+                lines: [
+                    { speaker: "teoman", text: "هالمرة ما عندي رد جاهز." },
+                    { speaker: "deniz", text: "عشان كذا الحوار صار مختلف." }
+                ],
+                points: [
+                    "توقف الردود السريعة يفتح مساحة لصمت حقيقي أو لجملة أكثر صدقاً.",
+                    "تغير إيقاع الحوار يبرز الفرق بين الكلام للدفاع والكلام للتواصل.",
+                    "الاعتراف بعدم المعرفة أو عدم وجود إجابة يخلق نقطة تلاقٍ جديدة."
+                ],
+                question: "كيف يتغير شكل الحوار عندما يتخلى الطرفان عن الردود الدفاعية المعتادة؟"
+            }
+        ];
+
+        const guessRounds = [
+            {
+                quote: "«لو أخذنا كلامك بجدية، وش بيتغير؟»",
+                answer: "deniz",
+                reason: "طرح سؤال مباشر يقلب الطاولة ويختبر جدية الطرف الآخر يبرز بأسلوب دينيز."
+            },
+            {
+                quote: "«تبتعد بمجرد ما يقترب النقاش من نقطة حقيقية.»",
+                answer: "teoman",
+                reason: "قراءة النمط السلوكي وتفكيك ردة الفعل بأسلوب تحليلي يوافق نبرة تيومان."
+            },
+            {
+                quote: "«هالمرة ما عندي رد جاهز.»",
+                answer: "teoman",
+                reason: "لحظة توقف نادرة من صاحب التحليل والردود المحسوبة عندما يواجه موقفاً لا يملك له صياغة مسبقة."
+            },
+            {
+                quote: "«طيب وش المعنى الحقيقي وراه؟»",
+                answer: "deniz",
+                reason: "القفز مباشرة إلى جوهر الجملة دون لفّ أو دوران يميّز مباشرة دينيز."
+            }
+        ];
+
+        const completionPrompts = [
+            {
+                starterSpeaker: "deniz",
+                starterText: "تقول إني أتجنب، طيب لو بقيت هنا وقلت اللي ببالي، وش بيصير؟",
+                targetLabel: "تكملة تيومان",
+                targetSpeaker: "teoman",
+                hint: "بيصير الحوار أصدق، بس بيختفي الغطاء اللي كنا نستخدمه وقت الخلاف."
+            },
+            {
+                starterSpeaker: "teoman",
+                starterText: "أحياناً نرفع سقف السخرية عشان ما نسمح للعتب يبان.",
+                targetLabel: "تكملة دينيز",
+                targetSpeaker: "deniz",
+                hint: "يعني العتب موجود، بس اخترت تغلّفه بضحكة عشان ما يثقل الجو."
+            },
+            {
+                starterSpeaker: "deniz",
+                starterText: "ليش كل ما وصلنا لنقطة واضحة تحاول تشرحها من زاوية ثانية؟",
+                targetLabel: "تكملة تيومان",
+                targetSpeaker: "teoman",
+                hint: "لأن الفهم الكامل عندي يبدأ من رؤية الصورة كاملة قبل الحكم."
+            }
+        ];
+
+        let guessIdx = 0;
+        let score = 0;
+        let answeredCurrent = false;
+        let promptIdx = 0;
+
+        function renderGuessRound() {
+            const round = guessRounds[guessIdx];
+            answeredCurrent = false;
+            document.getElementById('mysteryQuoteText').innerText = round.quote;
+            const fb = document.getElementById('guessFeedback');
+            fb.className = 'feedback-box';
+            fb.innerText = 'اختر الشخصية لمعرفة النتيجة والتفسير.';
+        }
+
+        function submitGuess(choice) {
+            if (answeredCurrent) return;
+            answeredCurrent = true;
+            const round = guessRounds[guessIdx];
+            const fb = document.getElementById('guessFeedback');
+            const whoName = round.answer === 'deniz' ? 'دينيز' : 'تيومان';
+
+            if (choice === round.answer) {
+                score += 10;
+                document.getElementById('scoreBadge').innerText = `النقاط: ${score}`;
+                fb.className = 'feedback-box ok';
+                fb.innerText = `إجابة صحيحة (${whoName})! ${round.reason}`;
+            } else {
+                fb.className = 'feedback-box wrong';
+                fb.innerText = `الأقرب هو (${whoName}). ${round.reason}`;
+            }
+        }
+
+        function nextGuessRound() {
+            guessIdx = (guessIdx + 1) % guessRounds.length;
+            renderGuessRound();
+        }
+
+        function renderPromptRound() {
+            const p = completionPrompts[promptIdx];
+            document.getElementById('promptTargetBadge').innerText = p.targetLabel;
+            document.getElementById('starterLineBox').innerHTML = renderLineHtml({
+                speaker: p.starterSpeaker,
+                text: p.starterText
+            });
+            document.getElementById('completionInput').value = '';
+            const fb = document.getElementById('completeFeedback');
+            fb.className = 'feedback-box';
+            fb.innerText = 'أكمل المشهد ثم احفظه مباشرة في دفتر الحوارات بالأسفل.';
+        }
+
+        function showHintLine() {
+            const p = completionPrompts[promptIdx];
+            const input = document.getElementById('completionInput');
+            input.value = p.hint;
+            const fb = document.getElementById('completeFeedback');
+            fb.className = 'feedback-box';
+            fb.innerText = 'تم وضع تكملة مقترحة — يمكنك تعديلها أو حفظها مباشرة.';
+        }
+
+        function saveCompletedDialogue() {
+            const p = completionPrompts[promptIdx];
+            const reply = document.getElementById('completionInput').value.trim();
+            if (!reply) {
+                const fb = document.getElementById('completeFeedback');
+                fb.className = 'feedback-box wrong';
+                fb.innerText = 'اكتب تكملة الحوار أولاً قبل الحفظ.';
+                return;
+            }
+            const sName = p.starterSpeaker === 'deniz' ? 'دينيز' : 'تيومان';
+            const tName = p.targetSpeaker === 'deniz' ? 'دينيز' : 'تيومان';
+            quotes.unshift({
+                speaker: 'both',
+                text: `${sName}: «${p.starterText}» ← ${tName}: «${reply}»`,
+                fav: false
+            });
+            saveAndRenderQuotes();
+            const fb = document.getElementById('completeFeedback');
+            fb.className = 'feedback-box ok';
+            fb.innerText = 'تم حفظ تكملة الحوار في دفتر الحوارات!';
+        }
+
+        function nextPromptRound() {
+            promptIdx = (promptIdx + 1) % completionPrompts.length;
+            renderPromptRound();
+        }
+
+        function renderLineHtml(line) {
+            if (line.speaker === "deniz") {
+                return `<div class="line-deniz"><span class="who-d">دينيز:</span> "${line.text}"</div>`;
+            }
+            if (line.speaker === "teoman") {
+                return `<div class="line-teoman"><span class="who-t">تيومان:</span> "${line.text}"</div>`;
+            }
+            return `<div class="line-note">${line.text}</div>`;
+        }
+
+        function renderActivities(filter = 'all') {
+            const grid = document.getElementById('activitiesGrid');
+            grid.innerHTML = '';
+
+            const list = filter === 'all'
+                ? activities
+                : activities.filter(item => item.category === filter);
+
+            list.forEach(item => {
+                const vibeClass = item.lead === 'deniz'
+                    ? 'vibe-deniz'
+                    : item.lead === 'teoman'
+                        ? 'vibe-teoman'
+                        : 'vibe-both';
+
+                const card = document.createElement('div');
+                card.className = `card lead-${item.lead}`;
+                card.innerHTML = `
+                    <div>
+                        <div class="card-top-row">
+                            <span class="tag">${item.categoryLabel}</span>
+                            <span class="vibe-badge ${vibeClass}">${item.vibeLabel}</span>
+                        </div>
+                        <h3>${item.title}</h3>
+                        <div class="dialogue-stack">
+                            ${item.lines.map(renderLineHtml).join('')}
+                        </div>
+                        <p class="desc">${item.desc}</p>
+                    </div>
+                    <div class="card-footer">
+                        <span>⏳ ${item.time}</span>
+                        <button class="save-btn" onclick="addQuoteFromActivity('${item.title}', '${item.lead}')">+ أضف للدفتر</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function renderAnalysis() {
+            const grid = document.getElementById('analysisGrid');
+            grid.innerHTML = '';
+
+            analysisItems.forEach((item, index) => {
+                const pointsHtml = item.points.map(pt => `<li>${pt}</li>`).join('');
+                const card = document.createElement('div');
+                card.className = 'analysis-card';
+                card.innerHTML = `
+                    <div>
+                        <span class="analysis-tag">${item.tag}</span>
+                        <h3>${item.title}</h3>
+                        <div class="excerpt-stack">
+                            ${item.lines.map(renderLineHtml).join('')}
+                        </div>
+                        <div class="points-title">نقاط النقاش:</div>
+                        <ul class="points-list">${pointsHtml}</ul>
+                        <div class="closing-question">
+                            <strong>السؤال الختامي:</strong>
+                            <span>${item.question}</span>
+                        </div>
+                    </div>
+                    <button class="try-prompt-btn" onclick="sendQuestionToVault(${index})">انقل السؤال إلى الدفتر ↩</button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function sendQuestionToVault(index) {
+            const q = analysisItems[index].question;
+            const input = document.getElementById('quoteInput');
+            input.value = `سؤال نقاش: ${q}`;
+            document.getElementById('quotesVault').scrollIntoView({ behavior: 'smooth' });
+            input.focus();
+        }
+
+        function filterItems(cat, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderActivities(cat);
+        }
+
+        function pickRandomDialogueEvent() {
+            const pick = activities[Math.floor(Math.random() * activities.length)];
+            document.getElementById('mTag').innerText = pick.categoryLabel;
+            document.getElementById('mTitle').innerText = pick.title;
+            document.getElementById('mDesc').innerText = pick.desc;
+            document.getElementById('eventModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('eventModal').style.display = 'none';
+        }
+
+        let quotes = JSON.parse(localStorage.getItem('deniz_teoman_quotes')) || [
+            { speaker: 'both', text: 'حوارات تبدأ بملاحظة وتنتهي بكشف ما لم يُقَل بوضوح.', fav: true },
+            { speaker: 'teoman', text: 'تحليل الموقف قبل اتخاذ رد الفعل.', fav: false }
+        ];
+
+        function speakerBadge(sp) {
+            if (sp === 'deniz') return `<span class="speaker-pill sp-deniz">دينيز</span>`;
+            if (sp === 'teoman') return `<span class="speaker-pill sp-teoman">تيومان</span>`;
+            return `<span class="speaker-pill sp-both">دينيز × تيومان</span>`;
+        }
+
+        function saveAndRenderQuotes() {
+            localStorage.setItem('deniz_teoman_quotes', JSON.stringify(quotes));
+            const ul = document.getElementById('quotesList');
+            ul.innerHTML = '';
+
+            quotes.forEach((q, idx) => {
+                const li = document.createElement('li');
+                li.className = `quote-item q-${q.speaker}`;
+                li.innerHTML = `
+                    <div>
+                        ${speakerBadge(q.speaker)}
+                        <span>${q.text}</span>
+                    </div>
+                    <div class="quote-actions">
+                        <button class="btn-fav" onclick="toggleFav(${idx})">${q.fav ? '★ مميز' : '☆ تمييز'}</button>
+                        <button class="btn-remove" onclick="removeQuote(${idx})">حذف</button>
+                    </div>
+                `;
+                ul.appendChild(li);
+            });
+        }
+
+        function addQuote(e) {
+            e.preventDefault();
+            const speaker = document.getElementById('speakerSelect').value;
+            const input = document.getElementById('quoteInput');
+            if (input.value.trim()) {
+                quotes.unshift({ speaker, text: input.value.trim(), fav: false });
+                input.value = '';
+                saveAndRenderQuotes();
+            }
+        }
+
+        function addQuoteFromActivity(title, speaker = 'both') {
+            quotes.unshift({ speaker, text: `فعالية حوارية: ${title}`, fav: false });
+            saveAndRenderQuotes();
+            alert(`تمت إضافة "${title}" إلى دفتر الحوارات.`);
+        }
+
+        function toggleFav(idx) {
+            quotes[idx].fav = !quotes[idx].fav;
+            saveAndRenderQuotes();
+        }
+
+        function removeQuote(idx) {
+            quotes.splice(idx, 1);
+            saveAndRenderQuotes();
+        }
+
+        renderActivities();
+        renderAnalysis();
+        renderGuessRound();
+        renderPromptRound();
+        saveAndRenderQuotes();
+    </script>
+</body>
+</html>
